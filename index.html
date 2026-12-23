@@ -1204,6 +1204,7 @@ function normState(){
   if(!Array.isArray(S.centro))S.centro=[];
   if(!Array.isArray(S.centroPend))S.centroPend=[];
   if(!S.pendSeed){if(S.centro.includes('2027-01-08')&&!S.centroPend.includes('2027-01-08'))S.centroPend.push('2027-01-08');S.pendSeed=true}
+  if(!S.insp8){S.centroPend=S.centroPend.filter(x=>x!=='2027-01-08');S.insp8=true}
   if(!Array.isArray(S.extra))S.extra=[];
   if(!S.tally||typeof S.tally!=='object')S.tally={};
   if(!S.acts||typeof S.acts!=='object')S.acts={};
@@ -1287,7 +1288,7 @@ function info(s){
   if(isWe)return {t:'we',n:'Fin de semana'};
   if(s<S.start)return {t:s>='2026-09-01'?'act':'out',n:'Sen clases: actividades do profesorado (inicio de curso)'};
   if(s>END)return s<=LAST?{t:'act',n:'Sen clase: convocatorias, TFE, avaliacións e actividade do profesorado (ata o '+fmt(LAST)+')'}:{t:'out',n:'Fóra do período escolar'};
-  if(S.centro.includes(s))return {t:'cen',n:S.centroPend.includes(s)?'Non lectivo elixido polo Consello Escolar (pendente de aprobación pola Inspección)':'Non lectivo elixido polo centro'};
+  if(S.centro.includes(s))return {t:'cen',n:S.centroPend.includes(s)?'Non lectivo elixido polo Consello Escolar (pendente de aprobación pola Inspección)':'Non lectivo elixido polo centro e autorizado pola Inspección'};
   if(S.extra.includes(s))return {t:'ext',n:'Outro día non lectivo'};
   return {t:'lect',n:(S.c2&&s>S.c2)?'Lectivo (despois do 2º cuadrimestre)':'Lectivo'};
 }
